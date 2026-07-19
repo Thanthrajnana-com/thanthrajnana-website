@@ -1,66 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Navbar from "@/src/components/layout/Navbar";
 import Footer from "@/src/components/layout/Footer";
-import { courses } from "@/src/data/courses";
+import Navbar from "@/src/components/layout/Navbar";
+import { getCourseBySlug } from "@/src/services/courseService";
 
-type CoursePageProps = {
-  params: Promise<{ slug: string }>;
-};
-
-export default async function CoursePage({ params }: CoursePageProps) {
+export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const course = courses.find((item) => item.slug === slug);
-
-  if (!course) {
-    notFound();
-  }
-
-  return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <Navbar />
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-5xl">
-          <Link href="/#courses" className="text-sm text-cyan-300">← Back to courses</Link>
-          <h1 className="mt-6 text-4xl font-bold md:text-5xl">{course.title}</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-300">{course.longDescription}</p>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-4">
-            <div className="rounded-2xl bg-slate-900 p-5">
-              <p className="text-sm text-slate-400">Duration</p>
-              <p className="mt-2 font-semibold">{course.duration}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-900 p-5">
-              <p className="text-sm text-slate-400">Level</p>
-              <p className="mt-2 font-semibold">{course.level}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-900 p-5">
-              <p className="text-sm text-slate-400">Platform</p>
-              <p className="mt-2 font-semibold">{course.platform}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-900 p-5">
-              <p className="text-sm text-slate-400">Price</p>
-              <p className="mt-2 font-semibold">₹{course.price}</p>
-            </div>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <h2 className="text-2xl font-bold text-cyan-300">What students will get</h2>
-            <ul className="mt-5 grid gap-3 text-slate-300 md:grid-cols-2">
-              <li>✓ Scratch-style coding platform access</li>
-              <li>✓ Project-based lessons</li>
-              <li>✓ Saved projects</li>
-              <li>✓ Completion certificate</li>
-              {course.hasKit && <li>✓ Optional hardware kit</li>}
-            </ul>
-          </div>
-
-          <button className="mt-8 rounded-full bg-cyan-400 px-8 py-3 font-semibold text-slate-950 hover:bg-cyan-300">
-            Enroll Now
-          </button>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
+  const course = await getCourseBySlug(slug).catch(() => null);
+  if (!course) notFound();
+  return <main className="min-h-screen bg-slate-950 text-white"><Navbar/><section className="px-6 py-20"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_360px]"><div><p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">{course.category}</p><h1 className="mt-4 text-4xl font-black md:text-6xl">{course.title}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{course.description}</p><div className="mt-7 flex flex-wrap gap-3">{[course.duration,course.level,course.platform_type].map(x=><span key={x} className="rounded-full bg-slate-800 px-4 py-2 text-sm">{x.replaceAll("_"," ")}</span>)}</div></div><aside className="h-fit rounded-2xl border border-slate-800 bg-slate-900 p-7"><p className="text-sm text-slate-400">Course price</p><p className="mt-2 text-4xl font-black">₹{Number(course.price).toLocaleString("en-IN")}</p>{course.has_kit&&<p className="mt-4 rounded-lg bg-yellow-400/10 p-3 text-sm font-bold text-yellow-300">Includes kit option: {course.kit_name}</p>}<Link href={`/checkout/${course.slug}`} className="mt-7 block rounded-full bg-cyan-400 px-6 py-3 text-center font-bold text-slate-950">Enroll Now</Link></aside></div></section><section className="bg-slate-900 px-6 py-20"><div className="mx-auto max-w-5xl"><h2 className="text-3xl font-black">Course curriculum</h2><div className="mt-8 space-y-5">{course.modules?.map(m=><details key={m.id} open className="rounded-2xl border border-slate-700 bg-slate-950 p-5"><summary className="cursor-pointer text-xl font-bold text-cyan-300">{m.title}</summary><p className="mt-2 text-slate-400">{m.description}</p><div className="mt-5 space-y-3">{m.lessons.map(l=><div key={l.id} className="flex items-center justify-between rounded-xl bg-slate-900 p-4"><div><p className="font-semibold">{l.title}</p><p className="mt-1 text-sm text-slate-400">{l.lesson_type} · {l.duration_minutes} min</p></div>{l.is_free_preview&&<span className="text-xs font-bold text-cyan-300">FREE PREVIEW</span>}</div>)}</div></details>)}</div></div></section><Footer/></main>;
 }

@@ -1,24 +1,2 @@
-import SectionHeader from "@/src/components/shared/SectionHeader";
-import { platforms } from "@/src/data/platforms";
-
-export default function Platforms() {
-  return (
-    <section id="platforms" className="px-6 py-20">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          label="Scratch Platforms"
-          title="One Course, One Dedicated Coding Platform"
-          description="Students learn by dragging blocks, building logic and generating real code."
-        />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-          {platforms.map((platform) => (
-            <div key={platform} className="rounded-2xl border border-slate-800 bg-slate-900 p-5 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">▣</div>
-              <h3 className="font-semibold text-white">{platform}</h3>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const platforms = ["Mobile App Builder", "Web App Builder", "ESP32 IoT Builder", "Arduino Builder", "Robotics Builder"];
+export default function Platforms() { return <section id="platforms" className="bg-slate-900 px-6 py-20"><div className="mx-auto max-w-7xl"><div className="text-center"><p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">Platforms</p><h2 className="mt-3 text-3xl font-black md:text-5xl">One visual engine, many possibilities</h2></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{platforms.map((item) => <div key={item} className="rounded-2xl border border-slate-700 bg-slate-950 p-6 text-center font-bold text-cyan-200">{item}</div>)}</div></div></section>; }

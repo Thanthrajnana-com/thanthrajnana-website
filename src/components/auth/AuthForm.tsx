@@ -1,0 +1,13 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+import { authApi } from "@/src/lib/api";
+import type { User } from "@/src/types";
+
+type TokenResponse={access_token:string;token_type:string;user:User};
+export default function AuthForm({mode}:{mode:"login"|"register"}){
+ const router=useRouter(); const [error,setError]=useState(""); const [loading,setLoading]=useState(false);
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError("");setLoading(true);const fd=new FormData(e.currentTarget);const payload=mode==="login"?{email:fd.get("email"),password:fd.get("password")}:{first_name:fd.get("first_name"),last_name:fd.get("last_name")||null,email:fd.get("email"),phone:fd.get("phone")||null,password:fd.get("password")};try{const data=await authApi<TokenResponse>(`/auth/${mode}`,{method:"POST",body:JSON.stringify(payload)});localStorage.setItem("thantrajnana_token",data.access_token);localStorage.setItem("thantrajnana_user",JSON.stringify(data.user));router.push("/dashboard");router.refresh();}catch(err){setError(err instanceof Error?err.message:"Something went wrong");}finally{setLoading(false)}}
+ return <form onSubmit={submit} className="mx-auto max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-7">{mode==="register"&&<><label className="block text-sm">First name<input required name="first_name" className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3"/></label><label className="mt-4 block text-sm">Last name<input name="last_name" className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3"/></label><label className="mt-4 block text-sm">Phone<input name="phone" className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3"/></label></>}<label className="mt-4 block text-sm">Email<input required type="email" name="email" className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3"/></label><label className="mt-4 block text-sm">Password<input required minLength={8} type="password" name="password" className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 p-3"/></label>{error&&<p className="mt-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}<button disabled={loading} className="mt-6 w-full rounded-full bg-cyan-400 p-3 font-bold text-slate-950 disabled:opacity-60">{loading?"Please wait...":mode==="login"?"Login":"Create Account"}</button><p className="mt-5 text-center text-sm text-slate-400">{mode==="login"?"New to Thantrajnana? ":"Already registered? "}<Link className="text-cyan-300" href={mode==="login"?"/register":"/login"}>{mode==="login"?"Create account":"Login"}</Link></p></form>;
+}

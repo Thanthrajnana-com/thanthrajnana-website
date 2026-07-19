@@ -1,34 +1,29 @@
 import Link from "next/link";
-import SectionHeader from "@/src/components/shared/SectionHeader";
-import { courses } from "@/src/data/courses";
+import type { Course } from "@/src/types";
 
-export default function Courses() {
+const platformLabels: Record<string, string> = {
+  mobile_builder: "Mobile App Scratch Platform",
+  web_builder: "Web App Scratch Platform",
+  iot_builder: "IoT Scratch Platform",
+  arduino_builder: "Arduino Scratch Platform",
+  robotics_builder: "Robotics Scratch Platform",
+};
+
+export default function Courses({ courses }: { courses: Course[] }) {
   return (
     <section id="courses" className="px-6 py-20">
       <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          label="Courses"
-          title="Choose Your Learning Path"
-          description="Each course gives students access to a dedicated Scratch-style coding platform."
-        />
+        <div className="mb-12 text-center"><p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">Courses</p><h2 className="mt-3 text-3xl font-black md:text-5xl">Choose your learning path</h2><p className="mt-4 text-slate-300">Every course includes access to a dedicated visual coding platform.</p></div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
-            <div key={course.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg">
-              <div className="mb-4 flex items-center justify-between text-sm text-slate-400">
-                <span>{course.duration}</span>
-                <span>{course.level}</span>
-              </div>
-              <h3 className="text-xl font-bold text-cyan-300">{course.title}</h3>
-              <p className="mt-3 text-sm text-slate-300">{course.description}</p>
-              <p className="mt-5 rounded-lg bg-slate-800 p-3 text-sm text-slate-200">{course.platform}</p>
-              {course.hasKit && <p className="mt-3 text-sm font-semibold text-amber-300">Includes optional hardware kit</p>}
-              <div className="mt-6 flex items-center justify-between">
-                <p className="font-bold text-white">₹{course.price}</p>
-                <Link href={`/courses/${course.slug}`} className="rounded-full bg-cyan-400 px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-300">
-                  View Course
-                </Link>
-              </div>
-            </div>
+            <article key={course.id} className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
+              <div className="flex justify-between text-sm text-cyan-200"><span>{course.duration}</span><span>{course.level}</span></div>
+              <h3 className="mt-6 text-xl font-bold text-cyan-300">{course.title}</h3>
+              <p className="mt-4 flex-1 leading-6 text-slate-300">{course.short_description}</p>
+              <div className="mt-5 rounded-lg bg-slate-800 p-3 text-sm">{platformLabels[course.platform_type] ?? course.platform_type}</div>
+              {course.has_kit && <p className="mt-4 text-sm font-bold text-yellow-400">Kit available: {course.kit_name}</p>}
+              <div className="mt-7 flex items-center justify-between"><p className="text-xl font-black">₹{Number(course.price).toLocaleString("en-IN")}</p><Link href={`/courses/${course.slug}`} className="rounded-full bg-cyan-400 px-5 py-2 text-sm font-bold text-slate-950">View Course</Link></div>
+            </article>
           ))}
         </div>
       </div>

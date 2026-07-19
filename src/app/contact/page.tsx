@@ -1,22 +1,2 @@
-import Navbar from "@/src/components/layout/Navbar";
-import Footer from "@/src/components/layout/Footer";
-
-export default function ContactPage() {
-  return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <Navbar />
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-cyan-400">Contact</p>
-          <h1 className="mt-3 text-4xl font-bold">Contact Thantrajnana</h1>
-          <p className="mt-6 text-slate-300">For course, school partnership or kit-related queries, contact us.</p>
-          <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <p className="text-slate-300">Email: hello@thantrajnana.com</p>
-            <p className="mt-2 text-slate-300">Location: India</p>
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </main>
-  );
-}
+import Navbar from "@/src/components/layout/Navbar"; import Footer from "@/src/components/layout/Footer";
+export default function Contact(){return <main className="min-h-screen bg-slate-950"><Navbar/><section className="px-6 py-24"><div className="mx-auto max-w-3xl"><h1 className="text-5xl font-black">Contact Thantrajnana</h1><p className="mt-5 text-slate-300">Use this starter form as the base for your future email or CRM integration.</p><form className="mt-8 space-y-4 rounded-2xl bg-slate-900 p-7"><input placeholder="Name" className="w-full rounded-lg bg-slate-950 p-3"/><input type="email" placeholder="Email" className="w-full rounded-lg bg-slate-950 p-3"/><textarea rows={5} placeholder="Message" className="w-full rounded-lg bg-slate-950 p-3"/><button type="button" className="rounded-full bg-cyan-400 px-6 py-3 font-bold text-slate-950">Send Message</button></form></div></section><Footer/></main>}
