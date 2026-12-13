@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
-:root { color-scheme: dark; }
+/* Colours sampled from the Thanthrajnana logo */
+@theme {
+  --color-brand-navy: #1a2a48;
+  --color-brand-blue: #1259ca;
+  --color-brand-blue-dark: #14459c;
+  --color-brand-sky: #05aefc;
+  --color-brand-orange: #fe7405;
+  --color-brand-orange-dark: #b54a00; /* orange that stays readable as text on white */
+  --color-brand-purple: #4a28a3;
+  --color-brand-mist: #f1f6fd;
+}
+
+:root { color-scheme: light; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #020617; color: #f8fafc; font-family: Arial, Helvetica, sans-serif; }
+body { margin: 0; background: var(--color-brand-mist); color: var(--color-brand-navy); font-family: Arial, Helvetica, sans-serif; }
 a { text-decoration: none; }
 button, input, textarea { font: inherit; }
