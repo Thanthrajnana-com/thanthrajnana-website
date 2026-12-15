@@ -1,3 +1,4 @@
+import About from "@/src/components/home/About";
 import CTA from "@/src/components/home/CTA";
 import Courses from "@/src/components/home/Courses";
 import FreeCourse from "@/src/components/home/FreeCourse";
@@ -15,5 +16,5 @@ import type { Course } from "@/src/types";
 export default async function Home() {
   let courses: Course[] = [];
   try { courses = await getCourses(); } catch { courses = []; }
-  return <main className="min-h-screen overflow-x-clip bg-brand-mist text-brand-navy"><Navbar/><Hero/><Schools/><Students/><FreeCourse/><Courses courses={courses}/><Kits/><Platforms/><WhyChooseUs/><CTA/><Footer/></main>;
+  return <main className="min-h-screen overflow-x-clip bg-brand-mist text-brand-navy"><Navbar/><Hero/><About/><Schools/><Students/><FreeCourse/><Courses courses={courses}/><Kits/><Platforms/><WhyChooseUs/><CTA/><Footer/></main>;
 }

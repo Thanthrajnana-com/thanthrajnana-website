@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LearningPaths from "@/src/components/home/LearningPaths";
 import Reveal from "@/src/components/home/Reveal";
 import type { Course } from "@/src/types";
 
@@ -15,6 +16,7 @@ export default function Courses({ courses }: { courses: Course[] }) {
     <section id="courses" className="px-6 py-20">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-12 text-center"><p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-orange-dark">Courses</p><h2 className="mt-3 text-3xl font-black md:text-5xl">Choose your learning path</h2><p className="mt-4 text-slate-600">Every course includes access to a dedicated visual coding platform.</p></Reveal>
+        <LearningPaths />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((course, i) => (
             <Reveal key={course.id} delay={(i % 3) * 100} className="h-full">

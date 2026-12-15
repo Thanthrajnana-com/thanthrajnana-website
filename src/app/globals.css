@@ -49,6 +49,7 @@ button, input, textarea { font: inherit; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none; /* a shadow would show through the see-through letters */
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   animation: shimmer 7s linear infinite;

@@ -69,8 +69,8 @@ export default function BlobImage({ id, src, alt, x, y, width, height, side = "r
 
   const drops = [
     { duration: "5s", delay: "0s", shape: <ellipse cx="62" cy="70" rx="10" ry="12" transform="rotate(35 62 70)" /> },
-    { duration: "6.5s", delay: "-2s", shape: <circle cx="84" cy="45" r="7" /> },
-    { duration: "5.5s", delay: "-3.5s", shape: <ellipse cx="240" cy="80" rx="7" ry="9" transform="rotate(40 240 80)" /> },
+    { duration: "6.5s", delay: "-2s", orange: true, shape: <circle cx="84" cy="45" r="7" /> },
+    { duration: "5.5s", delay: "-3.5s", orange: true, shape: <ellipse cx="240" cy="80" rx="7" ry="9" transform="rotate(40 240 80)" /> },
   ];
 
   return (
@@ -81,6 +81,10 @@ export default function BlobImage({ id, src, alt, x, y, width, height, side = "r
             <linearGradient id={`${id}-blue`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#05aefc" />
               <stop offset="1" stopColor="#1259ca" />
+            </linearGradient>
+            <linearGradient id={`${id}-orange`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ffa24d" />
+              <stop offset="1" stopColor="#fe7405" />
             </linearGradient>
             <clipPath id={`${id}-clip`}>
               <path d={blob}>{wobble}</path>
@@ -96,8 +100,8 @@ export default function BlobImage({ id, src, alt, x, y, width, height, side = "r
           />
           <path d={blob} fill="none" stroke={`url(#${id}-blue)`} strokeWidth="6">{wobble}</path>
           <g fill={`url(#${id}-blue)`}>
-            {drops.map(({ duration, delay, shape }, i) => (
-              <g key={i} className="blob-drop" style={{ animationDuration: duration, animationDelay: delay }}>
+            {drops.map(({ duration, delay, orange, shape }, i) => (
+              <g key={i} className="blob-drop" fill={orange ? `url(#${id}-orange)` : undefined} style={{ animationDuration: duration, animationDelay: delay }}>
                 {shape}
               </g>
             ))}

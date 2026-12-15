@@ -1,2 +1,15 @@
-import AuthForm from "@/src/components/auth/AuthForm"; import Navbar from "@/src/components/layout/Navbar"; import Footer from "@/src/components/layout/Footer";
-export default function LoginPage(){return <main className="min-h-screen bg-brand-mist"><Navbar/><section className="px-6 py-20"><h1 className="mb-8 text-center text-4xl font-black">Welcome back</h1><AuthForm mode="login"/><p className="mt-6 text-center text-sm text-slate-500">Demo: student@thantrajnana.com / Student@123</p></section><Footer/></main>}
+import AuthForm from "@/src/components/auth/AuthForm";
+import AuthShell from "@/src/components/auth/AuthShell";
+
+export default function LoginPage() {
+  return (
+    <AuthShell
+      eyebrow="Student login"
+      title="Welcome back"
+      intro="Sign in to pick up your courses, projects and assignments where you left off."
+      note="Demo: student@thantrajnana.com / Student@123"
+    >
+      <AuthForm mode="login" />
+    </AuthShell>
+  );
+}
