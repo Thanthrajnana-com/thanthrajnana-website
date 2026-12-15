@@ -16,13 +16,15 @@ export default function Navbar() {
           <Image src="/logo-wordmark-v2.png" alt="Thanthrajnana" width={720} height={90} loading="eager" className="h-4 w-auto sm:h-6" />
         </Link>
         <div className="hidden items-center gap-7 text-sm text-slate-600 md:flex">
-          <Link href="/#courses" className="hover:text-brand-blue">Courses</Link>
-          <Link href="/kits" className="hover:text-brand-blue">Kits</Link>
-          <Link href="/#platforms" className="hover:text-brand-blue">Platforms</Link>
-          <Link href="/about" className="hover:text-brand-blue">About</Link>
-          <Link href="/contact" className="hover:text-brand-blue">Contact</Link>
+          <Link href="/#schools" className="nav-link hover:text-brand-blue">For Schools</Link>
+          <Link href="/#students" className="nav-link hover:text-brand-blue">For Students</Link>
+          <Link href="/#courses" className="nav-link hover:text-brand-blue">Courses</Link>
+          <Link href="/kits" className="nav-link hover:text-brand-blue">Kits</Link>
+          <Link href="/#platforms" className="nav-link hover:text-brand-blue">Platforms</Link>
+          <Link href="/about" className="nav-link hover:text-brand-blue">About</Link>
+          <Link href="/contact" className="nav-link hover:text-brand-blue">Contact</Link>
         </div>
-        <Link href={loggedIn ? "/dashboard" : "/login"} className="rounded-full bg-brand-blue px-5 py-2 text-sm font-bold text-white">
+        <Link href={loggedIn ? "/dashboard" : "/login"} className="btn-lift rounded-full bg-brand-blue px-5 py-2 text-sm font-bold text-white">
           {loggedIn ? "Dashboard" : "Login"}
         </Link>
       </nav>

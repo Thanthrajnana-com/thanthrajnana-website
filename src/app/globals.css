@@ -17,3 +17,86 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-brand-mist); color: var(--color-brand-navy); font-family: Arial, Helvetica, sans-serif; }
 a { text-decoration: none; }
 button, input, textarea { font: inherit; }
+
+/* ---------- Motion ---------- */
+
+/* Page-load entrance for the hero. `both` keeps each piece hidden until its delay ends. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+/* Slow push-in on the hero photos. */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+/* Gradient slides along the highlighted words. */
+@keyframes shimmer {
+  from { background-position: 0 center; }
+  to { background-position: 200% center; }
+}
+/* Droplets around the picture shapes bob up and down (distances are SVG units). */
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.anim-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-kenburns { animation: kenburns 30s ease-in-out infinite alternate; will-change: transform; }
+.text-shimmer {
+  background-image: linear-gradient(90deg, var(--color-brand-blue), var(--color-brand-purple), var(--color-brand-blue));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: shimmer 7s linear infinite;
+}
+.blob-drop { animation: drift 5s ease-in-out infinite; }
+
+/* Scroll reveal: <Reveal> adds .reveal-hidden only to things below the fold, then swaps in .reveal-shown. */
+.reveal-hidden,
+.reveal-shown { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-hidden { opacity: 0; transform: translateY(28px); }
+.reveal-hidden[data-from="zoom"] { transform: scale(0.94); }
+.reveal-shown { opacity: 1; transform: none; }
+/* Sideways slides only where there is room for them. */
+@media (min-width: 1024px) {
+  .reveal-hidden[data-from="left"] { transform: translateX(-40px); }
+  .reveal-hidden[data-from="right"] { transform: translateX(40px); }
+}
+
+/* Hover polish, for devices that can hover. */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-brand-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.card-lift,
+.btn-lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+@media (hover: hover) {
+  .nav-link:hover::after { transform: scaleX(1); }
+  .card-lift:hover {
+    transform: translateY(-5px);
+    border-color: rgb(18 89 202 / 0.35);
+    box-shadow: 0 16px 32px -14px rgb(18 89 202 / 0.3);
+  }
+  .btn-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgb(18 89 202 / 0.6); }
+  .btn-lift:active { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-hidden { opacity: 1; transform: none; }
+}
