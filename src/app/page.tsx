@@ -12,5 +12,5 @@ import type { Course } from "@/src/types";
 export default async function Home() {
   let courses: Course[] = [];
   try { courses = await getCourses(); } catch { courses = []; }
-  return <main className="min-h-screen bg-slate-950 text-white"><Navbar/><Hero/><Courses courses={courses}/><Kits/><Platforms/><WhyChooseUs/><CTA/><Footer/></main>;
+  return <main className="min-h-screen bg-brand-mist text-brand-navy"><Navbar/><Hero/><Courses courses={courses}/><Kits/><Platforms/><WhyChooseUs/><CTA/><Footer/></main>;
 }

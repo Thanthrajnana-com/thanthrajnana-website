@@ -1,6 +1,6 @@
-# Thantrajnana Website
+# Thanthrajnana Website
 
-Next.js frontend for the Thantrajnana full-stack MVP.
+Next.js frontend for the Thanthrajnana full-stack MVP.
 
 ## Run
 
