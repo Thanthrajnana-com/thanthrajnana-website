@@ -1,59 +1,46 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import Band from "@/src/components/fun/Band";
+import { Badge, toneAt } from "@/src/components/fun/ui";
 import BlobImage from "@/src/components/home/BlobImage";
 import Reveal from "@/src/components/home/Reveal";
 
 const offers = [
-  "A Brain Board Kit for individual students",
-  "Free video tutorials",
-  "Your own student dashboard",
+  "📦 A Brain Board Kit for individual students",
+  "🎥 Free video tutorials",
+  "📊 Your own student dashboard",
 ];
 
 const steps = [
-  { title: "Build", text: "Put your own robot together with the Brain Board Kit, motors, wheels and sensors." },
-  { title: "Code", text: "Snap visual blocks together and see the real Arduino code behind them." },
-  { title: "Test", text: "Try your program in the simulator, then send it to your board." },
-  { title: "Grow", text: "Follow courses, save your projects and earn certificates." },
+  { emoji: "🔧", title: "Build", text: "Put your own robot together with the Brain Board Kit, motors, wheels and sensors." },
+  { emoji: "🧩", title: "Code", text: "Snap visual blocks together and see the real Arduino code behind them." },
+  { emoji: "🎮", title: "Test", text: "Try your program in the simulator, then send it to your board." },
+  { emoji: "🌱", title: "Grow", text: "Follow courses, save your projects and earn certificates." },
 ];
 
 export default function Students() {
   return (
-    <section id="students" className="scroll-mt-20 px-6 py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+    <Band tone="purple" id="students" className="py-14 md:py-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
         <Reveal from="right" className="text-center lg:text-left">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-orange-dark">For Individual Students</p>
-          <h2 className="mt-3 text-balance text-3xl font-black md:text-5xl">Build a robot and bring it to life</h2>
-          <p className="mt-5 text-lg leading-8 text-slate-600">
+          <Badge onDark>🤖 For individual students</Badge>
+          <h2 className="mt-3 text-balance text-3xl font-extrabold leading-tight md:text-[2.75rem] md:leading-[1.2]">
+            Build a robot and <span className="text-brand-yellow">bring it to life</span>
+          </h2>
+          <p className="mt-4 text-lg font-semibold leading-8 text-white/90">
             Learn at your own desk. Wire up real hardware, write your program with colourful blocks and watch your idea
             move.
           </p>
 
-          <ul className="mx-auto mt-6 w-fit space-y-3 text-left text-slate-700 lg:mx-0">
+          <ul className="mx-auto mt-6 w-fit space-y-2.5 text-left lg:mx-0">
             {offers.map((offer) => (
-              <li key={offer} className="flex gap-3">
-                <span aria-hidden="true" className="font-bold text-brand-blue">✓</span>
-                {offer}
-              </li>
+              <li key={offer} className="w-fit rounded-2xl border border-white/30 bg-white/15 px-4 py-2 font-bold">{offer}</li>
             ))}
           </ul>
 
-          <div className="mt-8 grid gap-4 text-left sm:grid-cols-2">
-            {steps.map((step, i) => (
-              <Reveal key={step.title} delay={i * 90} className="h-full">
-                <div className="card-lift h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 className="text-lg font-bold text-brand-blue">{step.title}</h3>
-                  <p className="mt-1 leading-7 text-slate-600">{step.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
-            <Link href="/register" className="btn-lift rounded-full bg-brand-blue px-8 py-3 text-center font-bold text-white">
-              Create student account
-            </Link>
-            <Link href="/#brain-board-kit" className="btn-lift rounded-full border border-brand-blue px-8 py-3 text-center font-bold text-brand-blue">
-              See the kit
-            </Link>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <Link href="/register" className="btn-chunky" data-tone="yellow"><span aria-hidden="true">🚀</span>Create student account</Link>
+            <Link href="/#brain-board-kit" className="btn-chunky" data-tone="white"><span aria-hidden="true">📦</span>See the kit</Link>
           </div>
         </Reveal>
 
@@ -66,8 +53,30 @@ export default function Students() {
           width={212}
           height={212}
           side="left"
+          onDark
         />
       </div>
-    </section>
+
+      <Reveal className="mt-12 text-center">
+        <h3 className="text-2xl font-extrabold md:text-3xl">Easy as 1, 2, 3, 4</h3>
+      </Reveal>
+      <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => {
+          const { color } = toneAt(i);
+          return (
+            <li key={step.title}>
+              <Reveal from="pop" delay={i * 140} className="h-full">
+                <div className="card-fun card-pop flex h-full flex-col items-center px-5 py-6 text-center text-brand-navy">
+                  <span aria-hidden="true" className="grid size-10 place-items-center rounded-full font-display text-xl font-extrabold text-white" style={{ background: color }}>{i + 1}</span>
+                  <span aria-hidden="true" className="anim-bob mt-2 text-5xl" style={{ "--delay": `${i * 0.35}s` } as CSSProperties}>{step.emoji}</span>
+                  <h4 className="mt-2 font-display text-2xl font-extrabold">{step.title}</h4>
+                  <p className="mt-1 text-sm font-semibold leading-6 text-slate-600">{step.text}</p>
+                </div>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
+    </Band>
   );
 }

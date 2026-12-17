@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Band from "@/src/components/fun/Band";
+import Chippy from "@/src/components/fun/Chippy";
+import PageHero from "@/src/components/fun/PageHero";
+import { EmojiTile, FunCard, SectionHead, toneAt } from "@/src/components/fun/ui";
 import BlobImage from "@/src/components/home/BlobImage";
 import Reveal from "@/src/components/home/Reveal";
 import Footer from "@/src/components/layout/Footer";
@@ -6,23 +10,26 @@ import Navbar from "@/src/components/layout/Navbar";
 
 const whatWeDo = [
   {
+    emoji: "🏫",
     title: "School STEM Labs",
     text: "We set up and run hands-on Robotics, AI & Coding labs inside partner schools across Mangaluru, Udupi, Kasaragod and Bengaluru.",
   },
   {
+    emoji: "🧰",
     title: "Hardware & Kits",
     text: "Our own electronics, robotics and IoT products, designed and production-tested in-house.",
   },
   {
+    emoji: "🎓",
     title: "Courses & Certification",
     text: "Structured courses for students (ages 10–16) and a full Robotics & AI Instructor programme for adults who want to teach.",
   },
 ];
 
 const approach = [
-  "Hands-on, project-based learning — not just theory",
-  "Trained mentors guiding every student's journey",
-  "Partnered with 40+ schools across Karnataka and beyond",
+  { emoji: "🛠️", text: "Hands-on, project-based learning — not just theory" },
+  { emoji: "🧑‍🏫", text: "Trained mentors guiding every student's journey" },
+  { emoji: "🤝", text: "Partnered with 40+ schools across Karnataka and beyond" },
 ];
 
 export default function About() {
@@ -30,19 +37,17 @@ export default function About() {
     <main className="min-h-screen overflow-x-clip bg-brand-mist text-brand-navy">
       <Navbar />
 
-      <section className="px-6 py-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <Reveal from="left" className="text-center lg:text-left">
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-orange-dark">About Us</p>
-            <h1 className="mt-3 text-4xl font-black md:text-6xl">Who We Are</h1>
-            <p className="mt-6 text-lg leading-8 text-slate-600">
-              Thanthrajnana is a STEM, Robotics, AI &amp; Coding education brand on a mission to move kids and teens from
-              passively consuming technology to actively creating it. Through hands-on labs, in-school programs, and
-              real project-building, we turn curiosity into confidence — one robot, one line of code, one idea at a
-              time.
-            </p>
-          </Reveal>
-
+      <PageHero
+        badge="💙 About us"
+        title="Who We Are"
+        intro={
+          <>
+            Thanthrajnana is a STEM, Robotics, AI &amp; Coding education brand on a mission to move kids and teens from
+            passively consuming technology to actively creating it. Through hands-on labs, in-school programs, and
+            real project-building, we turn curiosity into confidence — one robot, one line of code, one idea at a time.
+          </>
+        }
+        aside={
           <BlobImage
             id="about"
             src="/school-stem-lab.jpg"
@@ -51,61 +56,52 @@ export default function About() {
             y={42}
             width={320}
             height={180}
+            onDark
           />
+        }
+      />
+
+      <section className="wrap-page py-16 md:py-20">
+        <Reveal>
+          <SectionHead badge="🚀 Our work" title="What We Do" />
+        </Reveal>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {whatWeDo.map((item, i) => (
+            <Reveal key={item.title} from="pop" delay={i * 110} className="h-full">
+              <FunCard index={i} emoji={item.emoji} title={item.title}>{item.text}</FunCard>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <h2 className="text-center text-3xl font-black md:text-5xl">What We Do</h2>
-          </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {whatWeDo.map((item, i) => (
-              <Reveal key={item.title} delay={i * 100} className="h-full">
-                <div className="card-lift h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-                  <h3 className="text-xl font-bold text-brand-blue">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+      <section className="wrap-page pb-16 md:pb-20">
+        <Reveal>
+          <SectionHead badge="💡 How we teach" title="Our Approach" />
+        </Reveal>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {approach.map((item, i) => (
+            <li key={item.text}>
+              <Reveal from="pop" delay={i * 110} className="h-full">
+                <div className="card-fun card-pop flex h-full items-center gap-4 border-b-[7px] p-5" style={{ borderBottomColor: toneAt(i + 1).color }}>
+                  <EmojiTile emoji={item.emoji} tint={toneAt(i + 1).tint} index={i} size="sm" />
+                  <p className="font-bold leading-6 text-slate-700">{item.text}</p>
                 </div>
               </Reveal>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <h2 className="text-center text-3xl font-black md:text-5xl">Our Approach</h2>
-          </Reveal>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {approach.map((item, i) => (
-              <li key={item}>
-                <Reveal delay={i * 100} className="h-full">
-                  <div className="card-lift flex h-full gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <span aria-hidden="true" className="font-bold text-brand-blue">✓</span>
-                    <p className="leading-7 text-slate-700">{item}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="px-6 py-16 md:py-20">
-        <Reveal from="zoom" className="mx-auto max-w-5xl">
-          <div className="rounded-3xl bg-linear-to-br from-brand-blue-dark to-brand-purple p-10 text-center text-white md:p-16">
-            <p className="mx-auto max-w-3xl text-balance text-xl font-bold leading-9 md:text-2xl">
-              Have a question, a partnership idea, or want to bring Thanthrajnana to your school? Get in touch — we&apos;d
-              love to hear from you.
-            </p>
-            <Link href="/contact" className="btn-lift mt-8 inline-block rounded-full bg-white px-8 py-3 font-bold text-brand-blue-dark">
-              Get in touch
-            </Link>
-          </div>
+      <Band tone="finale" stars className="py-14 md:py-16" contentClassName="text-center">
+        <Reveal from="zoom" className="flex flex-col items-center">
+          <Chippy messages={["Say hello!", "We'd love to hear from you", "High five! ✋"]} />
+          <p className="mt-4 max-w-3xl text-balance font-display text-2xl font-extrabold leading-snug md:text-3xl">
+            Have a question, a partnership idea, or want to bring Thanthrajnana to your school? Get in touch — we&apos;d
+            love to hear from you.
+          </p>
+          <Link href="/contact" className="btn-chunky mt-7" data-tone="yellow"><span aria-hidden="true">💌</span>Get in touch</Link>
         </Reveal>
-      </section>
+      </Band>
 
       <Footer />
     </main>

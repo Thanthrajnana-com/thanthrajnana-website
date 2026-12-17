@@ -49,9 +49,12 @@ type BlobImageProps = {
   height: number;
   /** Which side of its row the picture sits on, on wide screens. */
   side?: "left" | "right";
+  /** Set when the picture sits on a dark or coloured background, so the rim is drawn in white. */
+  onDark?: boolean;
 };
 
-export default function BlobImage({ id, src, alt, x, y, width, height, side = "right" }: BlobImageProps) {
+export default function BlobImage({ id, src, alt, x, y, width, height, side = "right", onDark = false }: BlobImageProps) {
+  const rim = onDark ? "#ffffff" : `url(#${id}-blue)`;
   const still = useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => false);
 
   // The shape slowly changes between a few outlines. The clip and the rim share one timeline so they stay together.
@@ -98,8 +101,8 @@ export default function BlobImage({ id, src, alt, x, y, width, height, side = "r
             height={height * BLEED}
             clipPath={`url(#${id}-clip)`}
           />
-          <path d={blob} fill="none" stroke={`url(#${id}-blue)`} strokeWidth="6">{wobble}</path>
-          <g fill={`url(#${id}-blue)`}>
+          <path d={blob} fill="none" stroke={rim} strokeWidth="6">{wobble}</path>
+          <g fill={rim}>
             {drops.map(({ duration, delay, orange, shape }, i) => (
               <g key={i} className="blob-drop" fill={orange ? `url(#${id}-orange)` : undefined} style={{ animationDuration: duration, animationDelay: delay }}>
                 {shape}

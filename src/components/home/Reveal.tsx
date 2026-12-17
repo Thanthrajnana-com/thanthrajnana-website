@@ -8,7 +8,7 @@ type RevealProps = {
   /** Milliseconds to wait before the animation starts, to stagger neighbours. */
   delay?: number;
   /** Where the content comes in from. */
-  from?: "bottom" | "left" | "right" | "zoom";
+  from?: "bottom" | "left" | "right" | "zoom" | "pop";
 };
 
 /**
