@@ -1,2 +1,24 @@
-import { notFound } from "next/navigation"; import Navbar from "@/src/components/layout/Navbar"; import Footer from "@/src/components/layout/Footer"; import CheckoutClient from "@/src/components/course/CheckoutClient"; import { getCourseBySlug } from "@/src/services/courseService";
-export default async function CheckoutPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const course=await getCourseBySlug(slug).catch(()=>null);if(!course)notFound();return <main className="min-h-screen bg-brand-mist"><Navbar/><section className="px-6 py-20"><div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2"><div><p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-orange-dark">Checkout</p><h1 className="mt-4 text-4xl font-black">Start learning {course.title}</h1><p className="mt-5 leading-8 text-slate-600">After enrollment, the course appears in your student dashboard with curriculum and progress access.</p></div><CheckoutClient course={course}/></div></section><Footer/></main>}
+import { notFound } from "next/navigation";
+import CheckoutClient from "@/src/components/course/CheckoutClient";
+import PageHero from "@/src/components/fun/PageHero";
+import Footer from "@/src/components/layout/Footer";
+import Navbar from "@/src/components/layout/Navbar";
+import { getCourseBySlug } from "@/src/services/courseService";
+
+export default async function CheckoutPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const course = await getCourseBySlug(slug).catch(() => null);
+  if (!course) notFound();
+  return (
+    <main className="min-h-screen overflow-x-clip bg-brand-mist text-brand-navy">
+      <Navbar />
+      <PageHero
+        badge="🎒 Checkout"
+        title={`Start learning ${course.title}`}
+        intro="After enrollment, the course appears in your student dashboard with curriculum and progress access."
+        aside={<CheckoutClient course={course} />}
+      />
+      <Footer />
+    </main>
+  );
+}

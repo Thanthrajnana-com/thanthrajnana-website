@@ -1,2 +1,16 @@
-import AuthForm from "@/src/components/auth/AuthForm"; import Navbar from "@/src/components/layout/Navbar"; import Footer from "@/src/components/layout/Footer";
-export default function RegisterPage(){return <main className="min-h-screen bg-brand-mist"><Navbar/><section className="px-6 py-20"><h1 className="mb-8 text-center text-4xl font-black">Create your student account</h1><AuthForm mode="register"/></section><Footer/></main>}
+import AuthForm from "@/src/components/auth/AuthForm";
+import AuthShell from "@/src/components/auth/AuthShell";
+
+export default function RegisterPage() {
+  return (
+    <AuthShell
+      badge="🎒 For individual students"
+      title={<>Create your <span className="text-brand-yellow">student account ✨</span></>}
+      intro="Learn at your own pace, with real hardware on your own desk."
+      points={["🎬 Free video tutorials", "📊 Your own student dashboard", "📦 A Brain Board Kit for individual students"]}
+      messages={["Hi! I'm Chippy. Join us!", "What will you build first?", "Beep boop! 🎉", "That tickles!"]}
+    >
+      <AuthForm mode="register" />
+    </AuthShell>
+  );
+}

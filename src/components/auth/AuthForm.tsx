@@ -1,13 +1,93 @@
 "use client";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { authApi } from "@/src/lib/api";
 import type { User } from "@/src/types";
 
-type TokenResponse={access_token:string;token_type:string;user:User};
-export default function AuthForm({mode}:{mode:"login"|"register"}){
- const router=useRouter(); const [error,setError]=useState(""); const [loading,setLoading]=useState(false);
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError("");setLoading(true);const fd=new FormData(e.currentTarget);const payload=mode==="login"?{email:fd.get("email"),password:fd.get("password")}:{first_name:fd.get("first_name"),last_name:fd.get("last_name")||null,email:fd.get("email"),phone:fd.get("phone")||null,password:fd.get("password")};try{const data=await authApi<TokenResponse>(`/auth/${mode}`,{method:"POST",body:JSON.stringify(payload)});localStorage.setItem("thantrajnana_token",data.access_token);localStorage.setItem("thantrajnana_user",JSON.stringify(data.user));router.push("/dashboard");router.refresh();}catch(err){setError(err instanceof Error?err.message:"Something went wrong");}finally{setLoading(false)}}
- return <form onSubmit={submit} className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white shadow-sm p-7">{mode==="register"&&<><label className="block text-sm">First name<input required name="first_name" className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"/></label><label className="mt-4 block text-sm">Last name<input name="last_name" className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"/></label><label className="mt-4 block text-sm">Phone<input name="phone" className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"/></label></>}<label className="mt-4 block text-sm">Email<input required type="email" name="email" className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"/></label><label className="mt-4 block text-sm">Password<input required minLength={8} type="password" name="password" className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"/></label>{error&&<p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}<button disabled={loading} className="mt-6 w-full rounded-full bg-brand-blue p-3 font-bold text-white disabled:opacity-60">{loading?"Please wait...":mode==="login"?"Login":"Create Account"}</button><p className="mt-5 text-center text-sm text-slate-500">{mode==="login"?"New to Thanthrajnana? ":"Already registered? "}<Link className="text-brand-blue" href={mode==="login"?"/register":"/login"}>{mode==="login"?"Create account":"Login"}</Link></p></form>;
+type TokenResponse = { access_token: string; token_type: string; user: User };
+
+const field =
+  "mt-1.5 w-full rounded-2xl border-2 border-slate-200 bg-white p-3 font-normal outline-none transition-colors focus:border-brand-blue";
+const label = "mt-4 block text-sm font-bold first:mt-0";
+
+export default function AuthForm({ mode }: { mode: "login" | "register" }) {
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const login = mode === "login";
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+    const fd = new FormData(event.currentTarget);
+    const payload = login
+      ? { email: fd.get("email"), password: fd.get("password") }
+      : {
+          first_name: fd.get("first_name"),
+          last_name: fd.get("last_name") || null,
+          email: fd.get("email"),
+          phone: fd.get("phone") || null,
+          password: fd.get("password"),
+        };
+    try {
+      const data = await authApi<TokenResponse>(`/auth/${mode}`, { method: "POST", body: JSON.stringify(payload) });
+      localStorage.setItem("thantrajnana_token", data.access_token);
+      localStorage.setItem("thantrajnana_user", JSON.stringify(data.user));
+      router.push("/dashboard");
+      router.refresh();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="card-fun mx-auto max-w-md p-6 text-brand-navy md:p-7">
+      {!login && (
+        <>
+          <label className={label}>
+            First name
+            <input required name="first_name" autoComplete="given-name" className={field} />
+          </label>
+          <label className={label}>
+            Last name
+            <input name="last_name" autoComplete="family-name" className={field} />
+          </label>
+          <label className={label}>
+            Phone
+            <input name="phone" autoComplete="tel" className={field} />
+          </label>
+        </>
+      )}
+      <label className={label}>
+        Email
+        <input required type="email" name="email" autoComplete="email" className={field} />
+      </label>
+      <label className={label}>
+        Password
+        <input required minLength={8} type="password" name="password" autoComplete={login ? "current-password" : "new-password"} className={field} />
+      </label>
+      {error && <p role="alert" className="mt-4 rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p>}
+      <button disabled={loading} className="btn-chunky mt-6 w-full">
+        {loading ? (
+          "Please wait..."
+        ) : (
+          <>
+            <span aria-hidden="true">{login ? "🚀" : "✨"}</span>
+            {login ? "Login" : "Create Account"}
+          </>
+        )}
+      </button>
+      <p className="mt-5 text-center text-sm text-slate-500">
+        {login ? "New to Thanthrajnana? " : "Already registered? "}
+        <Link className="font-bold text-brand-blue" href={login ? "/register" : "/login"}>
+          {login ? "Create account" : "Login"}
+        </Link>
+      </p>
+    </form>
+  );
 }
