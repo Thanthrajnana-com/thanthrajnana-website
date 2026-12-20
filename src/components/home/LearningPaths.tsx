@@ -2,22 +2,10 @@ import Image from "next/image";
 import { toneAt } from "@/src/components/fun/ui";
 import Reveal from "@/src/components/home/Reveal";
 
-const paths = [
+/** One picture per course, in the order the courses are shown. Courses are matched to a picture by slug. */
+export const learningPaths = [
   {
-    emoji: "📶",
-    title: "IoT",
-    text: "Connect sensors to a board and watch live readings on your own dashboard.",
-    image: "/course-iot.jpg",
-    alt: "A student building a plant-watering project with a soil sensor and pump, holding a phone that shows a live IoT dashboard",
-  },
-  {
-    emoji: "🌐",
-    title: "Web Development",
-    text: "Build web apps by snapping visual blocks together, then see them run.",
-    image: "/course-web.jpg",
-    alt: "A student at a laptop building a task tracker app with visual code blocks",
-  },
-  {
+    slug: "robotics",
     emoji: "🤖",
     title: "Robotics",
     text: "Build a robot, program how it senses and moves, and test it on your desk.",
@@ -25,19 +13,36 @@ const paths = [
     alt: "A student tightening a small wheeled robot built from the Brain Board Kit, with block code open on a laptop",
   },
   {
+    slug: "iot",
+    emoji: "📶",
+    title: "IoT",
+    text: "Connect sensors to a board and watch live readings on your own dashboard.",
+    image: "/course-iot.jpg",
+    alt: "A student building a plant-watering project with a soil sensor and pump, holding a phone that shows a live IoT dashboard",
+  },
+  {
+    slug: "automation",
     emoji: "🏠",
     title: "Automation",
     text: "Make a model smart home react to motion and light, then program it yourself.",
     image: "/course-automation.jpg",
     alt: "A student working on a model smart home with lights and a solar panel, with block code open on a laptop",
   },
+  {
+    slug: "web-development",
+    emoji: "🌐",
+    title: "Web Development",
+    text: "Build web apps by snapping visual blocks together, then see them run.",
+    image: "/course-web.jpg",
+    alt: "A student at a laptop building a task tracker app with visual code blocks",
+  },
 ];
 
-/** Four picture cards that show what students can learn, above the list of courses. */
+/** Four picture cards that stand in for the course list when the courses cannot be loaded. */
 export default function LearningPaths() {
   return (
     <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {paths.map((path, i) => {
+      {learningPaths.map((path, i) => {
         const { color, tint } = toneAt(i);
         return (
           <Reveal key={path.title} from="pop" delay={i * 110} className="h-full">

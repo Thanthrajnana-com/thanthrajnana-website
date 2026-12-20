@@ -7,7 +7,7 @@ const services = [
   { emoji: "🧪", title: "STEM and robotics lab setup", text: "We help you plan and equip a lab with boards, sensors, robot kits and the tools students need." },
   { emoji: "📘", title: "Project-based curriculum", text: "Coding and robotics lessons that progress from first blocks to working Arduino and ESP32 projects." },
   { emoji: "🧑‍🏫", title: "Teacher training", text: "Hands-on sessions so your teachers can run classes with confidence, with guidance as they go." },
-  { emoji: "🧰", title: "Classroom hardware kits", text: "Arduino, ESP32 and robotics kits for students to build, test and improve their own ideas." },
+  { emoji: "🧰", title: "Classroom hardware kits", text: "Thanthrajnana Brain Board and robotics kits for students to build, test and improve their own ideas." },
   { emoji: "🧩", title: "Visual coding platforms", text: "Scratch-style studios for websites, apps, IoT and robotics, with real code behind the blocks." },
   { emoji: "📈", title: "Progress tracking", text: "Teacher and student dashboards for courses, assignments, submissions and certificates." },
 ];
