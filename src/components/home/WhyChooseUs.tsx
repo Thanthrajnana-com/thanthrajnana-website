@@ -2,7 +2,7 @@ import { EmojiTile, SectionHead, toneAt } from "@/src/components/fun/ui";
 import Reveal from "@/src/components/home/Reveal";
 
 const items = [
-  { emoji: "🧩", text: "Beginner-friendly visual coding" },
+  { emoji: "🧩", text: "Student-friendly visual coding" },
   { emoji: "📚", text: "Project-based curriculum" },
   { emoji: "💻", text: "Real code generation" },
   { emoji: "🛠️", text: "Hands-on hardware learning" },

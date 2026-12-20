@@ -50,8 +50,8 @@ export default function FreeCourse() {
           <div className="relative">
             <figure className="-rotate-1 overflow-hidden rounded-[26px] border-[7px] border-white bg-white shadow-[0_20px_50px_rgb(18_56_140/0.22)]">
               <Image
-                src="/student-dashboard-v2.jpg"
-                alt="The student dashboard, showing active courses, average progress, pending assignments, certificates and weekly learning activity"
+                src="/student-dashboard-v3.jpg"
+                alt="The student dashboard, showing active courses, projects finished, pending assignments, certificates and the projects a teacher has given to the student"
                 width={1800}
                 height={863}
                 sizes="(min-width: 1160px) 620px, (min-width: 1024px) 55vw, 100vw"

@@ -3,8 +3,8 @@ import BrainBoardKit from "@/src/components/home/BrainBoardKit";
 import Reveal from "@/src/components/home/Reveal";
 
 const kits = [
-  { emoji: "🔌", name: "Arduino Learning Kit", text: "Board, sensors, LEDs, display, breadboard and components." },
-  { emoji: "📶", name: "ESP32 IoT Kit", text: "ESP32, sensors, relay, display and connected project parts." },
+  { emoji: "🔌", name: "Automation Kit", text: "Board, sensors, LEDs, display, breadboard and components." },
+  { emoji: "📶", name: "Thanthrajnana IoT Kits", text: "ESP32, sensors, relay, display and connected project parts." },
   { emoji: "🤖", name: "Robotics Kit", text: "Chassis, motors, wheels, motor driver and obstacle sensors." },
 ];
 

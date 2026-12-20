@@ -36,7 +36,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       const data = await authApi<TokenResponse>(`/auth/${mode}`, { method: "POST", body: JSON.stringify(payload) });
       localStorage.setItem("thantrajnana_token", data.access_token);
       localStorage.setItem("thantrajnana_user", JSON.stringify(data.user));
-      router.push("/dashboard");
+      // Back to the page that sent them here, like a course page. Only paths on this site.
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/dashboard");
       router.refresh();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Something went wrong");
