@@ -62,6 +62,37 @@ button, input, textarea { font: inherit; }
   .btn-chunky:active { transform: scale(0.95); }
   .btn-chunky:disabled { opacity: 0.6; cursor: default; transform: none; }
 
+  /* Every button has a ring in its own colour (--face) that keeps spreading out of it, and
+     a "Click here" sticker on its corner, so students know it can be pressed. Neither shows
+     while the button can't be pressed (for example while a form is sending). */
+  .btn-chunky { position: relative; animation: glow-ring 1.8s ease-out infinite; }
+  .btn-chunky:disabled { animation: none; }
+
+  /* After the "/" is what screen readers say for the sticker: nothing, since the button's own
+     label is enough. Browsers that don't know that form use the line before it. */
+  .btn-chunky::after {
+    --tilt: 5deg;
+    --rise: -3px;
+    content: "Click here";
+    content: "Click here" / "";
+    position: absolute;
+    top: -0.9rem;
+    right: -0.6rem;
+    border-radius: 9999px;
+    background: var(--color-brand-yellow);
+    box-shadow: 0 3px 0 #d9b400;
+    color: var(--color-brand-navy);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  /* A yellow sticker would vanish on a yellow button, so there it is white. */
+  .btn-chunky[data-tone="yellow"]::after { background: #ffffff; box-shadow: 0 3px 0 #c7d8f2; }
+  .btn-chunky:disabled::after { display: none; }
+
   /* A rounded white card that bounces up a little under the pointer. */
   .card-fun {
     border-radius: 28px;
@@ -76,6 +107,10 @@ button, input, textarea { font: inherit; }
     .card-pop:hover { transform: translateY(-6px) rotate(-0.8deg); box-shadow: 0 20px 38px -16px rgb(26 42 72 / 0.35); }
   }
 }
+
+/* When buttons stack (on phones, or when a row wraps), leave room for the lower one's
+   sticker. Outside the layers so it wins over gap utilities such as gap-3. */
+.flex:has(> .btn-chunky ~ .btn-chunky) { row-gap: 1.4rem; }
 
 /* ---------- Motion ---------- */
 
@@ -136,6 +171,11 @@ button, input, textarea { font: inherit; }
   55% { transform: translateY(0) rotate(4deg); }
   75% { transform: translateY(-10px) rotate(-2deg); }
   100% { transform: none; }
+}
+/* The ring around every button, in the button's own colour: it spreads out and fades away. */
+@keyframes glow-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--face) 65%, transparent); }
+  75%, 100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--face) 0%, transparent); }
 }
 @keyframes drop-in {
   from { opacity: 0; transform: translateY(-70px); }
@@ -199,4 +239,6 @@ button, input, textarea { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal-hidden { opacity: 1; transform: none; }
+  /* Without motion the ring stays still (in the button's colour), so the button still stands out. */
+  .btn-chunky:not(:disabled) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--face) 45%, transparent); }
 }
