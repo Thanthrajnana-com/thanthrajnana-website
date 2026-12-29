@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Band from "@/src/components/fun/Band";
 import BlockDemo from "@/src/components/fun/BlockDemo";
@@ -14,10 +13,6 @@ export default function Hero() {
       stars
       className="-mt-24 rounded-b-[36px] pb-16 pt-32 md:pt-36 lg:pb-20"
       contentClassName="grid items-center gap-10 lg:grid-cols-[1.15fr_0.95fr]"
-      backdrop={
-        // The project photos, kept faint so they show through the blue.
-        <Image src="/hero-projects.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="anim-kenburns object-cover opacity-[0.17] mix-blend-luminosity" />
-      }
     >
       <div className="text-center lg:text-left">
         <div className="anim-fade-up">

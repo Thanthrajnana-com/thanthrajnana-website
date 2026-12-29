@@ -50,7 +50,7 @@ export default function About() {
         aside={
           <BlobImage
             id="about"
-            src="/school-stem-lab.jpg"
+            src="/school-stem-lab-v2.jpg"
             alt="School students coding and wiring electronics together in a STEM and robotics lab"
             x={-24}
             y={42}

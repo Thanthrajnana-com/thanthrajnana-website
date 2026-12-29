@@ -22,17 +22,14 @@ type BandProps = {
   className?: string;
   /** Classes for the 1120px column inside it. */
   contentClassName?: string;
-  /** Drawn behind everything, above the gradient: a faint photo, for example. */
-  backdrop?: ReactNode;
   children: ReactNode;
 };
 
 /** A full-width coloured section with drifting bubbles. The background spans the screen, the content does not. */
-export default function Band({ tone, id, stars: showStars, className = "", contentClassName = "", backdrop, children }: BandProps) {
+export default function Band({ tone, id, stars: showStars, className = "", contentClassName = "", children }: BandProps) {
   return (
     <section id={id} className={`relative isolate scroll-mt-20 overflow-hidden bg-linear-to-br ${tones[tone]} text-white ${className}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        {backdrop}
         <span className="anim-bubble absolute -right-20 -top-28 size-64 rounded-full bg-white/10" />
         <span className="anim-bubble absolute -bottom-24 -left-16 size-48 rounded-full bg-white/10 [--dur:8.6s]" />
         {showStars &&

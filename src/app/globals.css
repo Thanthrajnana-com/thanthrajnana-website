@@ -62,36 +62,11 @@ button, input, textarea { font: inherit; }
   .btn-chunky:active { transform: scale(0.95); }
   .btn-chunky:disabled { opacity: 0.6; cursor: default; transform: none; }
 
-  /* Every button has a ring in its own colour (--face) that keeps spreading out of it, and
-     a "Click here" sticker on its corner, so students know it can be pressed. Neither shows
-     while the button can't be pressed (for example while a form is sending). */
-  .btn-chunky { position: relative; animation: glow-ring 1.8s ease-out infinite; }
+  /* Every button has a ring in its own colour (--face) that keeps spreading out of it, so
+     students know it can be pressed. It doesn't show while the button can't be pressed (for
+     example while a form is sending). */
+  .btn-chunky { animation: glow-ring 1.8s ease-out infinite; }
   .btn-chunky:disabled { animation: none; }
-
-  /* After the "/" is what screen readers say for the sticker: nothing, since the button's own
-     label is enough. Browsers that don't know that form use the line before it. */
-  .btn-chunky::after {
-    --tilt: 5deg;
-    --rise: -3px;
-    content: "Click here";
-    content: "Click here" / "";
-    position: absolute;
-    top: -0.9rem;
-    right: -0.6rem;
-    border-radius: 9999px;
-    background: var(--color-brand-yellow);
-    box-shadow: 0 3px 0 #d9b400;
-    color: var(--color-brand-navy);
-    padding: 0.15rem 0.55rem;
-    font-size: 0.7rem;
-    font-weight: 800;
-    line-height: 1.35;
-    white-space: nowrap;
-    animation: bob 2.4s ease-in-out infinite;
-  }
-  /* A yellow sticker would vanish on a yellow button, so there it is white. */
-  .btn-chunky[data-tone="yellow"]::after { background: #ffffff; box-shadow: 0 3px 0 #c7d8f2; }
-  .btn-chunky:disabled::after { display: none; }
 
   /* A rounded white card that bounces up a little under the pointer. */
   .card-fun {
@@ -108,21 +83,12 @@ button, input, textarea { font: inherit; }
   }
 }
 
-/* When buttons stack (on phones, or when a row wraps), leave room for the lower one's
-   sticker. Outside the layers so it wins over gap utilities such as gap-3. */
-.flex:has(> .btn-chunky ~ .btn-chunky) { row-gap: 1.4rem; }
-
 /* ---------- Motion ---------- */
 
 /* Page-load entrance for the hero. `both` keeps each piece hidden until its delay ends. */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
-}
-/* Slow push-in on the hero photos. */
-@keyframes kenburns {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
 }
 /* Gradient slides along the highlighted words. */
 @keyframes shimmer {
@@ -183,7 +149,6 @@ button, input, textarea { font: inherit; }
 }
 
 .anim-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-kenburns { animation: kenburns 30s ease-in-out infinite alternate; will-change: transform; }
 .anim-twinkle { animation: twinkle 2s ease-in-out infinite; }
 .anim-bob { animation: bob var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite; }
 .anim-bubble { animation: bubble var(--dur, 7s) ease-in-out infinite; }
