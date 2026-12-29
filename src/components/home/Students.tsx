@@ -46,7 +46,7 @@ export default function Students() {
 
         <BlobImage
           id="students"
-          src="/student-robot.jpg"
+          src="/student-robot-v2.jpg"
           alt="A student at a desk building a small robot with the Brain Board Kit, with block code open on a tablet"
           x={46}
           y={40}

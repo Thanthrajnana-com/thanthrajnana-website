@@ -5,7 +5,7 @@ import { Badge, toneAt } from "@/src/components/fun/ui";
 import Reveal from "@/src/components/home/Reveal";
 
 const contents = [
-  "Tinkerbot brain board with ESP32",
+  "Thanthrajnana Brain Board with ESP32",
   "Ultrasonic distance sensor",
   "2 micro servo motors",
   "2 geared motors with wheels",
@@ -58,7 +58,7 @@ export default function BrainBoardKit() {
           <div className="relative">
             <div className="rotate-1 overflow-hidden rounded-[26px] border-[7px] border-white shadow-[0_20px_50px_rgb(18_56_140/0.2)]">
               <Image
-                src="/brain-board-kit-v2.jpg"
+                src="/brain-board-kit-v4.jpg"
                 alt="Thanthrajnana Brain Board Kit laid out on a table: box, learning guide, brain board, sensors, motors with wheels and cables"
                 width={1400}
                 height={1400}
