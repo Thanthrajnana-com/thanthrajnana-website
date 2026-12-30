@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { authApi } from "@/src/lib/api";
+import { isMobileNumber, MOBILE_HELP } from "@/src/lib/mobile";
 import type { User } from "@/src/types";
 
 type TokenResponse = { access_token: string; token_type: string; user: User };
@@ -21,15 +22,19 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setLoading(true);
     const fd = new FormData(event.currentTarget);
+    if (!login && !isMobileNumber(String(fd.get("phone") ?? ""))) {
+      setError(MOBILE_HELP);
+      return;
+    }
+    setLoading(true);
     const payload = login
       ? { email: fd.get("email"), password: fd.get("password") }
       : {
           first_name: fd.get("first_name"),
           last_name: fd.get("last_name") || null,
           email: fd.get("email"),
-          phone: fd.get("phone") || null,
+          phone: fd.get("phone"),
           password: fd.get("password"),
         };
     try {
@@ -60,8 +65,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             <input name="last_name" autoComplete="family-name" className={field} />
           </label>
           <label className={label}>
-            Phone
-            <input name="phone" autoComplete="tel" className={field} />
+            Mobile number
+            <input required type="tel" name="phone" autoComplete="tel" className={field} />
           </label>
         </>
       )}
